@@ -9,7 +9,7 @@ Set a **stock target** on each plan (Plans page). On `VOUCHER_GENERATION_DAY` (d
 
 Each code becomes a hotspot user whose name and password are the code, with the plan's `limit-uptime` and `limit-bytes-total`, in a profile per plan (`yw-<plan id>`, one device at a time). A code lasts its plan's duration from purchase, used or not: every 15 minutes the sync script fetches the expired codes and removes them from the router. `limit-uptime` (connected time) is only a backstop, for when the router can't reach the API.
 
-The hotspot itself (server, login page, walled garden for the portal and Paystack) is set up on the router separately.
+The hotspot itself (server, walled garden for the portal and Paystack) is set up on the router separately. Its login page is `mikrotik/hotspot/login.html`, styled like the portal: drag it into the `hotspot` folder in WinBox → Files, replacing the one there. It has one box for the voucher code and needs the `http-chap` login method. `/ip hotspot reset-html <server>` brings back MikroTik's own page. **Not yet tested on a real router.**
 
 ## Hosting
 

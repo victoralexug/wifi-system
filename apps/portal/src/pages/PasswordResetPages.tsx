@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useAuth } from '../auth';
+import { Hero } from '../components/Hero';
 import { api, ApiError, navigate, SUPPORT_PHONE } from '../lib';
 
 const noEmailHelp = SUPPORT_PHONE
@@ -28,26 +29,26 @@ export function ForgotPasswordPage() {
 
   if (sent) {
     return (
-      <section className="card">
-        <h1>Check your email</h1>
-        <p className="muted">
+      <>
+        <Hero title="Check your email">
           If an account uses <strong>{email}</strong>, we've sent it a link to choose a new password. The link works for
           30 minutes.
-        </p>
-        <p className="muted small">Not there? Check your spam folder, or try again in a few minutes.</p>
-        <a className="btn block" href="/signin">
-          Back to sign in
-        </a>
-      </section>
+        </Hero>
+        <section className="card">
+          <p className="muted">Not there? Check your spam folder, or try again in a few minutes.</p>
+          <a className="btn block" href="/signin">
+            Back to sign in
+          </a>
+        </section>
+      </>
     );
   }
 
   return (
     <>
-      <section className="hero">
-        <h1>Forgot your password?</h1>
-        <p>Enter the email on your account and we'll send you a link to choose a new one.</p>
-      </section>
+      <Hero title="Forgot your password?">
+        Enter the email on your account and we'll send you a link to choose a new one.
+      </Hero>
       <form onSubmit={submit} className="stack form-card">
         <div className="field">
           <label htmlFor="email">Email</label>
@@ -100,22 +101,18 @@ export function ResetPasswordPage() {
 
   if (!token) {
     return (
-      <section className="card">
-        <h1>Link not complete</h1>
-        <p className="muted">Open the link from your email again, or ask for a new one.</p>
+      <>
+        <Hero title="Link not complete">Open the link from your email again, or ask for a new one.</Hero>
         <a className="btn primary block" href="/forgot-password">
           Send a new link
         </a>
-      </section>
+      </>
     );
   }
 
   return (
     <>
-      <section className="hero">
-        <h1>Choose a new password</h1>
-        <p>You'll be signed in once it's saved.</p>
-      </section>
+      <Hero title="Choose a new password">You'll be signed in once it's saved.</Hero>
       <form onSubmit={submit} className="stack form-card">
         <div className="field">
           <label htmlFor="password">New password</label>

@@ -1,7 +1,8 @@
 import { formatDataMb, formatDuration, formatNaira, type PublicPlan } from '@yourwifi/shared';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '../auth';
-import { api, ApiError, navigate, signInUrl, store } from '../lib';
+import { Hero } from '../components/Hero';
+import { api, ApiError, firstName, navigate, signInUrl, store } from '../lib';
 
 type Group = 'bundles' | 'passes';
 
@@ -71,14 +72,11 @@ export function PlansPage() {
 
   return (
     <>
-      <section className="hero">
-        <h1>Fast internet, right where you are.</h1>
-        <p>Choose your preferred data bundle and pay.</p>
-      </section>
+      <Hero title="Fast internet, right where you are.">Choose your preferred data bundle and pay.</Hero>
 
       {customer && (
         <a className="resume" href="/account">
-          <span>Signed in as {customer.name ?? customer.phone}</span>
+          <span>Hi, {firstName(customer) ?? customer.phone}</span>
           <strong>My plans →</strong>
         </a>
       )}
@@ -118,7 +116,7 @@ export function PlansPage() {
                     <span>{unit}</span>
                   </span>
                   <span className="tile-desc">{p.dataCapMb !== null ? formatDuration(p.durationMinutes) : 'Unlimited data'}</span>
-                  <span className="tile-price">{p.soldOut ? <span className="badge">Sold out</span> : formatNaira(p.priceKobo)}</span>
+                  <span className="tile-price">{p.soldOut ? 'Sold out' : formatNaira(p.priceKobo)}</span>
                 </label>
               );
             })}

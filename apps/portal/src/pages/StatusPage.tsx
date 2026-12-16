@@ -1,13 +1,16 @@
 import { formatNaira, type OrderStatusResponse } from '@yourwifi/shared';
-import { VoucherCode } from '../components/VoucherCode';
+import { useAuth } from '../auth';
+import { Hero } from '../components/Hero';
+import { Ticket } from '../components/Ticket';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { api, ApiError, formatLagosTime, navigate, signInUrl, store, SUPPORT_PHONE } from '../lib';
+import { api, ApiError, firstName, formatLagosTime, navigate, signInUrl, store, SUPPORT_PHONE } from '../lib';
 
 const POLL_MS = 3000;
 const GIVE_UP_MS = 3 * 60_000;
 
 /** Paystack returns here with ?reference=… This page only displays the result; the backend decides. */
 export function StatusPage() {
+  const { customer } = useAuth();
   const q = new URLSearchParams(location.search);
   const reference = q.get('reference') || q.get('trxref') || store.get('yw:reference');
   const [order, setOrder] = useState<OrderStatusResponse | null>(null);
@@ -74,36 +77,31 @@ export function StatusPage() {
 
   if (!reference) {
     return (
-      <section className="card">
-        <h1>No payment found</h1>
-        <p className="muted">We couldn't find a payment to check on this device.</p>
+      <>
+        <Hero title="No payment found">We couldn't find a payment to check on this device.</Hero>
         <a className="btn primary block" href="/">
           See plans
         </a>
-      </section>
+      </>
     );
   }
 
   if (order?.status === 'success') {
+    const name = firstName(customer);
     return (
       <div className="stack">
+        <Hero title={name ? `Thank you, ${name}!` : 'Thank you!'} badge={<div className="badge bright">Payment successful</div>}>
+          Your payment for {order.planName} went through.
+        </Hero>
+        <Ticket planName={order.planName} code={order.voucherCode}>
+          <p>
+            {order.voucherCode
+              ? 'Connect to the Wi-Fi and open any website. When the login page appears, enter this voucher code.'
+              : 'Your voucher code is being prepared. It will appear here and under My plans shortly.'}
+            {!order.voucherCode && SUPPORT_PHONE && ` If it hasn't appeared within a few minutes, call ${SUPPORT_PHONE}.`}
+          </p>
+        </Ticket>
         <section className="card">
-          <div className="badge ok">Payment successful</div>
-          <h1>Thank you!</h1>
-          <p className="muted">Your payment for {order.planName} went through.</p>
-          {order.voucherCode ? (
-            <>
-              <VoucherCode code={order.voucherCode} />
-              <p className="note">
-                Connect to the Wi-Fi and open any website. When the login page appears, enter this voucher code.
-              </p>
-            </>
-          ) : (
-            <p className="note">
-              Your voucher code is being prepared. It will appear here and under My plans shortly.
-              {SUPPORT_PHONE && ` If it hasn't appeared within a few minutes, call ${SUPPORT_PHONE}.`}
-            </p>
-          )}
           <dl className="receipt">
             <dt>Amount</dt>
             <dd>{formatNaira(order.amountKobo)}</dd>
@@ -131,51 +129,52 @@ export function StatusPage() {
 
   if (order?.status === 'failed') {
     return (
-      <section className="card">
-        <div className="badge bad">Payment declined</div>
-        <h1>Your payment didn't go through</h1>
-        <p className="muted">You have not been charged. You can try again with the same or another payment method.</p>
-        <code className="ref">{reference}</code>
-        <a className="btn primary block" href="/">
-          Try again
-        </a>
-      </section>
+      <>
+        <Hero title="Your payment didn't go through" badge={<div className="badge bad">Payment declined</div>}>
+          You have not been charged. You can try again with the same or another payment method.
+        </Hero>
+        <section className="card">
+          <code className="ref">{reference}</code>
+          <a className="btn primary block" href="/">
+            Try again
+          </a>
+        </section>
+      </>
     );
   }
 
   if (order?.status === 'flagged') {
     return (
-      <section className="card">
-        <div className="badge warn">Under review</div>
-        <h1>We're checking your payment</h1>
-        <p className="muted">
+      <>
+        <Hero title="We're checking your payment" badge={<div className="badge">Under review</div>}>
           Something about this payment needs a manual check. Contact support{SUPPORT_PHONE && ` on ${SUPPORT_PHONE}`} with
           this reference:
-        </p>
-        <code className="ref">{reference}</code>
-      </section>
+        </Hero>
+        <section className="card">
+          <code className="ref">{reference}</code>
+        </section>
+      </>
     );
   }
 
   return (
-    <section className="card">
-      <div className="spinner" aria-hidden="true" />
-      <h1>Confirming your payment…</h1>
-      {order && (
-        <p className="muted">
-          {order.planName} · {formatNaira(order.amountKobo)}
-        </p>
-      )}
-      {error && <div className="alert">{error}</div>}
-      {(timedOut || error) && (
-        <>
-          <p className="muted">If you completed payment, tap below and we'll check with Paystack.</p>
-          <button className="btn primary block" onClick={verify} disabled={checking}>
-            {checking ? 'Checking…' : 'Check my payment'}
-          </button>
-        </>
-      )}
-      <p className="muted small">Reference: {reference}</p>
-    </section>
+    <>
+      <Hero title="Confirming your payment…">
+        {order && `${order.planName} · ${formatNaira(order.amountKobo)}`}
+      </Hero>
+      <section className="card">
+        <div className="spinner" aria-hidden="true" />
+        {error && <div className="alert">{error}</div>}
+        {(timedOut || error) && (
+          <>
+            <p className="muted">If you completed payment, tap below and we'll check with Paystack.</p>
+            <button className="btn primary block" onClick={verify} disabled={checking}>
+              {checking ? 'Checking…' : 'Check my payment'}
+            </button>
+          </>
+        )}
+        <p className="muted small">Reference: {reference}</p>
+      </section>
+    </>
   );
 }

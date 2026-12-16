@@ -92,6 +92,19 @@ const lagos = new Intl.DateTimeFormat('en-NG', {
   minute: '2-digit',
 });
 
+const lagosHour = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', hour: 'numeric', hourCycle: 'h23' });
+
+/** "Good evening, Ada", by the time in Lagos. */
+export function greeting(customer: CustomerProfile): string {
+  const hour = Number(lagosHour.format(new Date()));
+  // Non-breaking space: the headline wraps before the name, not inside the greeting.
+  const hello = `Good\u00a0${hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'}`;
+  const name = firstName(customer);
+  return name ? `${hello}, ${name}` : hello;
+}
+
+export const firstName = (customer: CustomerProfile | null | undefined) => customer?.name?.trim().split(/\s+/)[0] || null;
+
 export const formatLagosTime = (iso: string) => lagos.format(new Date(iso));
 
 /** 200000 → "2d 7h", 5400 → "1h 30m", 300 → "5m". */

@@ -80,13 +80,24 @@ Run one test file: `cd apps/api && npx vitest run test/flow.test.ts`. Migrations
 
 ## Design system
 
-Based on `design guide/` (the "5 Rules of Clean Design" slides). Tokens live at the top of `apps/portal/src/styles.css` and `apps/admin/src/styles.css`. Use the tokens; never hard-code colours or sizes.
+Tokens live at the top of `apps/portal/src/styles.css` and `apps/admin/src/styles.css`. Use the tokens; never hard-code colours or sizes. The portal and the admin dashboard look different on purpose: the portal was restyled on 2026-12-17 at the owner's request (stronger colours, unique, personalized), and the admin dashboard keeps the earlier look.
 
-- **Colours (limit them):** primary indigo `#3f4482`, secondary lavender `#aeb3da`, neutral grey `#e4e4e4`, background `#f6f9fa`, text `#161b26`. In dark mode lavender becomes the primary. Red is for errors only. The admin dashboard may also use good/warning/critical status colours, always with an icon and a label.
-- **Hierarchy:** one filled indigo pill (`.btn.primary`) per screen; every other action is a grey pill (`.btn`). In the portal, only the primary CTA is sticky.
-- **Typography:** Inter, self-hosted through `@fontsource-variable/inter` (no Google Fonts). The portal loads only the Latin subset. There are four sizes, `--fs-display`, `--fs-title`, `--fs-body` and `--fs-small`, and weights 400, 500 and 600.
-- **Whitespace:** the 8px scale `--s1`…`--s6`, centred headings with muted subtitles, and borderless surface cards with 20px radius (16px in admin). In the admin dashboard, cards, tiles, tables and inputs have a hairline `--border` and soft `--shadow` so they stand out (owner request, 2026-10-27).
-- **Admin on phones:** wrap tables in `DataTable` (`components/ui.tsx`). Below 640px tables keep their rows (owner request, 2026-10-29): they scroll sideways with the first column pinned.
+**Portal and Wi-Fi login page: "adire ticket".** Vivid indigo and marigold, after Nigerian indigo-dyed adire cloth, whose rings double as the Wi-Fi signal.
+
+- **Colours:** indigo field `#2417a8`, marigold `#ffa51f`, ink `#130c45`, page `#efedfc`. Field, marigold and ink stay the same in dark mode. Red is for errors only. Text on marigold is always ink, never white.
+- **Hierarchy:** one marigold button (`.btn.primary`) per screen; every other action is a quiet `.btn`. Only the primary CTA is sticky.
+- **Cloth** (`components/Cloth.tsx`): a pattern strip drawn from a seed, so each customer (phone) and each voucher (code) has its own. Changing the drawing or the hash changes everyone's pattern.
+- **Every page starts with `Hero`** (indigo headline block ending in the cloth). **Vouchers are always a `Ticket`** (cloth, code, tear-off stub); plan tiles are small tickets.
+- **Typography:** Unbounded 700 (`--font-display`) for headlines, plan sizes and stats only; Inter for everything else. Latin subsets, self-hosted. ₦ isn't in either subset, so prices stay in Inter with a system fallback.
+- **`infra/mikrotik/hotspot/login.html`** is the hotspot's login page: one file with its font built in, because phones have no internet yet. It repeats the portal's colours and cloth drawing, so change both together. It needs the hotspot's `http-chap` login method.
+
+**Admin dashboard.** Based on `design guide/` (the "5 Rules of Clean Design" slides).
+
+- **Colours (limit them):** primary indigo `#3f4482`, secondary lavender `#aeb3da`, neutral grey `#e4e4e4`, background `#f6f9fa`, text `#161b26`. In dark mode lavender becomes the primary. Red is for errors only. Good/warning/critical status colours are allowed, always with an icon and a label.
+- **Hierarchy:** one filled indigo pill (`.btn.primary`) per screen; every other action is a grey pill (`.btn`).
+- **Typography:** Inter, self-hosted through `@fontsource-variable/inter` (no Google Fonts). There are four sizes, `--fs-display`, `--fs-title`, `--fs-body` and `--fs-small`, and weights 400, 500 and 600.
+- **Whitespace:** the 8px scale `--s1`…`--s6`. Cards, tiles, tables and inputs have a 16px radius, a hairline `--border` and soft `--shadow` so they stand out (owner request, 2026-10-27).
+- **On phones:** wrap tables in `DataTable` (`components/ui.tsx`). Below 640px tables keep their rows (owner request, 2026-10-29): they scroll sideways with the first column pinned.
 - **Chart bars:** `#4a50a0` in light mode and `#6e76d6` in dark. Both pass the dataviz palette validator; the brand `#3f4482` is too dark for marks.
 
 ## Portal constraints

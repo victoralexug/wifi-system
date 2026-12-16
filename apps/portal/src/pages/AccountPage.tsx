@@ -1,7 +1,9 @@
 import { formatDataMb, formatNaira, type AccountOrder, type CustomerProfile } from '@yourwifi/shared';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '../auth';
-import { api, ApiError, formatAgo, formatBytes, formatLagosTime, formatSeconds, navigate, signInUrl } from '../lib';
+import { Hero } from '../components/Hero';
+import { Ticket } from '../components/Ticket';
+import { api, ApiError, formatAgo, formatBytes, formatLagosTime, formatSeconds, greeting, navigate, signInUrl } from '../lib';
 
 const HISTORY_PREVIEW = 3;
 
@@ -43,7 +45,9 @@ export function AccountPage() {
 
   return (
     <div className="stack account">
-      <h1 className="greeting">{customer.name ? `Hi, ${customer.name.split(' ')[0]}` : 'My plans'}</h1>
+      <Hero title={greeting(customer)}>
+        {orders && (current.length === 0 ? 'You have no active plan.' : `You have ${current.length} active plan${current.length === 1 ? '' : 's'}.`)}
+      </Hero>
 
       {error && <div className="alert">{error}</div>}
       {!orders && !error && <div className="skeleton" aria-label="Loading your plans" />}
@@ -51,7 +55,7 @@ export function AccountPage() {
       {orders && (
         <section className="stack" aria-label="Your plans">
           {current.length === 0 ? (
-            <div className="pass empty">
+            <div className="empty">
               <strong>No active plan</strong>
               <span className="muted small">Buy one and your code shows up here.</span>
             </div>
@@ -79,40 +83,15 @@ export function AccountPage() {
 function Pass({ o }: { o: AccountOrder }) {
   const s = status(o);
   return (
-    <article className="pass">
-      <div className="pass-head">
-        <strong>{o.planName}</strong>
-        <span className={`badge ${s.tone}`}>{s.label}</span>
-      </div>
-      {o.voucherCode ? <CopyCode code={o.voucherCode} /> : <p className="muted small">Your code will appear here shortly.</p>}
-      <Remaining o={o} />
-    </article>
-  );
-}
-
-function CopyCode({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard can be blocked in in-app browsers; the code is still on screen.
-    }
-  };
-  return (
-    <button type="button" className="pass-code" onClick={copy} aria-label={`Voucher code ${code}, tap to copy`}>
-      <span className="mono">{code}</span>
-      <span className="small">{copied ? 'Copied' : 'Copy'}</span>
-    </button>
+    <Ticket planName={o.planName} code={o.voucherCode} badge={<span className={`badge ${s.tone === 'ok' ? 'bright' : ''}`}>{s.label}</span>}>
+      {o.expiresAt && <Remaining o={o} expiresAt={o.expiresAt} />}
+    </Ticket>
   );
 }
 
 /** Time and data left, with a bar for whichever runs out first. */
-function Remaining({ o }: { o: AccountOrder }) {
-  if (!o.expiresAt) return null;
-  const msLeft = Math.max(0, new Date(o.expiresAt).getTime() - Date.now());
+function Remaining({ o, expiresAt }: { o: AccountOrder; expiresAt: string }) {
+  const msLeft = Math.max(0, new Date(expiresAt).getTime() - Date.now());
   const timeUsed = 1 - msLeft / (o.durationMinutes * 60_000);
   const cap = o.dataCapMb ? o.dataCapMb * 1024 * 1024 : null;
   const bytesLeft = o.usage?.bytesLeft ?? null;
@@ -123,7 +102,7 @@ function Remaining({ o }: { o: AccountOrder }) {
       <span className="meter" aria-hidden="true">
         <span style={{ width: `${Math.round((1 - Math.min(1, Math.max(timeUsed, dataUsed))) * 100)}%` }} />
       </span>
-      <dl className="pass-stats">
+      <dl className="stats">
         <div>
           <dt>Time left</dt>
           <dd>{formatSeconds(msLeft / 1000)}</dd>
@@ -133,7 +112,7 @@ function Remaining({ o }: { o: AccountOrder }) {
           <dd>{data}</dd>
         </div>
       </dl>
-      <span className="muted small">Expires {formatLagosTime(o.expiresAt)}</span>
+      <span className="muted small">Expires {formatLagosTime(expiresAt)}</span>
     </>
   );
 }
@@ -144,7 +123,7 @@ function History({ orders }: { orders: AccountOrder[] }) {
   const shown = all ? orders : orders.slice(0, HISTORY_PREVIEW);
   return (
     <section className="list">
-      <h2 className="section-label">History</h2>
+      <h2>History</h2>
       {shown.map((o) => {
         const s = status(o);
         return (
@@ -178,7 +157,7 @@ function AccountSettings({ customer, onSignOut }: { customer: CustomerProfile; o
   };
   return (
     <section className="list">
-      <h2 className="section-label">Account</h2>
+      <h2>Account</h2>
       <div className="setting">
         <div>
           <span className="muted small">Phone</span>

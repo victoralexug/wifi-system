@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useAuth } from '../auth';
+import { Hero } from '../components/Hero';
 import { api, ApiError, navigate, safeNext, store } from '../lib';
 
 type Mode = 'register' | 'login';
@@ -47,14 +48,11 @@ export function SignInPage() {
 
   return (
     <>
-      <section className="hero">
-        <h1>{mode === 'register' ? 'Create your account' : 'Welcome back'}</h1>
-        <p>
-          {mode === 'register'
-            ? 'Your account keeps all your purchases in one place.'
-            : 'Sign in to buy a plan or see your purchases.'}
-        </p>
-      </section>
+      <Hero title={mode === 'register' ? 'Create your account' : 'Welcome back'}>
+        {mode === 'register'
+          ? 'Your account keeps all your purchases in one place.'
+          : 'Sign in to buy a plan or see your purchases.'}
+      </Hero>
 
       <div className="segmented" role="tablist" aria-label="Account">
         <button role="tab" aria-selected={mode === 'register'} className={mode === 'register' ? 'on' : ''} onClick={() => switchMode('register')}>

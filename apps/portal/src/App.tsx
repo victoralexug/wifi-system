@@ -44,16 +44,10 @@ function Shell() {
     <div className="shell">
       <header className="brand">
         <a href="/" className="brand-link">
-          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-            <rect width="32" height="32" rx="8" fill="currentColor" />
-            <path
-              d="M6 13a14 14 0 0 1 20 0M9.5 16.5a9 9 0 0 1 13 0M13 20a4 4 0 0 1 6 0"
-              stroke="var(--on-primary)"
-              strokeWidth="2.4"
-              fill="none"
-              strokeLinecap="round"
-            />
-            <circle cx="16" cy="24" r="1.8" fill="var(--on-primary)" />
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect width="32" height="32" rx="7" fill="var(--marigold)" />
+            <path d="M6 14a12 12 0 0 1 12 12M6 5.5A20.5 20.5 0 0 1 26.5 26" stroke="var(--ink)" strokeWidth="4" fill="none" />
+            <path d="M6 26v-6a6 6 0 0 1 6 6z" fill="var(--ink)" />
           </svg>
           <span>{BRAND}</span>
         </a>
