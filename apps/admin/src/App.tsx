@@ -34,7 +34,7 @@ export function App() {
     <div className="layout">
       <header className="topbar">
         <div className="logo">
-          <img src="/admin/favicon.svg" alt="" width="24" height="24" /> YourWiFi <span className="muted">Admin</span>
+          <img src="/admin/favicon.svg" alt="" width="24" height="24" /> JohVin <span className="muted">Admin</span>
         </div>
         <nav className="nav" aria-label="Main">
           {NAV.map((n) => (

@@ -20,7 +20,7 @@ export function LoginPage() {
     <div className="center-screen">
       <form className="login" onSubmit={submit}>
         <div className="logo">
-          <img src="/admin/favicon.svg" alt="" width="28" height="28" /> YourWiFi <span className="muted">Admin</span>
+          <img src="/admin/favicon.svg" alt="" width="28" height="28" /> JohVin <span className="muted">Admin</span>
         </div>
         <label>
           Email

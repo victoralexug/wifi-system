@@ -29,7 +29,7 @@ async function main() {
   const server = app.listen(config.PORT, () => {
     logger.info(
       { port: config.PORT, payments: deps.payments.name, mail: deps.mail.driver },
-      'YourWiFi API listening',
+      'JohVin API listening',
     );
     if (deps.payments.name === 'mock') {
       logger.warn('running with simulated payments; never use this setup for real customers');

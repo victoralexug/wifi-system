@@ -1,4 +1,4 @@
-# YourWiFi
+# JohVin
 
 Sells Wi-Fi plans online as voucher codes. Codes come from two places: admins upload them (pasted, or a .txt/.csv export from the Wi-Fi system), or the system generates a batch each month to top every plan up to a stock target and the router collects it. Customers create an account with their phone number and a password (and can reset a forgotten password by email), choose a time pass or a data bundle, and pay with Paystack. A confirmed payment shows them their voucher code; a declined one shows a rejection. Their codes stay under My purchases. Admins track revenue, payments, customers, plans and voucher stock in a dashboard.
 

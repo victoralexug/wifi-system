@@ -10,7 +10,7 @@ import type {
   ResetPasswordRequest,
 } from '@yourwifi/shared';
 
-export const BRAND = import.meta.env.VITE_BRAND_NAME || 'YourWiFi';
+export const BRAND = import.meta.env.VITE_BRAND_NAME || 'JohVin';
 export const SUPPORT_PHONE = import.meta.env.VITE_SUPPORT_PHONE || '';
 
 export class ApiError extends Error {

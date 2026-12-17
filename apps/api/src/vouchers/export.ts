@@ -29,7 +29,7 @@ export function toCsv(rows: Row[]): string {
  */
 export function toRouterOsScript(rows: Row[], opts: { generatedAt: Date; ackUrls?: string[]; token?: string }): string {
   const lines = [
-    `# YourWiFi voucher codes: ${rows.length}, exported ${opts.generatedAt.toISOString()}.`,
+    `# JohVin voucher codes: ${rows.length}, exported ${opts.generatedAt.toISOString()}.`,
     '# Import on the router (RouterOS v7):  /import file-name=<this file>',
     '# Each code becomes a hotspot user whose name and password are the code. Existing codes are skipped.',
     "# A code expires its plan's duration after purchase; the sync script removes it then. limit-uptime is a backstop.",
@@ -66,7 +66,7 @@ export function toRouterOsScript(rows: Row[], opts: { generatedAt: Date; ackUrls
  * harmless. `ackUrl` is fetched at the end, which tells the API they're off the router.
  */
 export function toExpiredScript(codes: string[], opts: { ackUrl: string; token: string }): string {
-  const lines = [`# YourWiFi: ${codes.length} expired voucher codes to remove.`];
+  const lines = [`# JohVin: ${codes.length} expired voucher codes to remove.`];
   for (const code of codes) {
     lines.push(`/ip hotspot active remove [find user="${code}"]`);
     lines.push(`/ip hotspot user remove [find name="${code}"]`);

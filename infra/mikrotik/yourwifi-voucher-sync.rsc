@@ -1,6 +1,6 @@
-# YourWiFi: collect generated voucher codes and report their usage (MikroTik RouterOS v7)
+# JohVin: collect generated voucher codes and report their usage (MikroTik RouterOS v7)
 #
-# Every 6 hours the router asks the YourWiFi API for voucher batches it doesn't have yet, imports
+# Every 6 hours the router asks the JohVin API for voucher batches it doesn't have yet, imports
 # them as hotspot users, and confirms. Only then do those codes go on sale. Every 15 minutes it
 # reports each code's used time and data, and removes codes that have expired (a code lasts its
 # plan's duration from purchase, used or not). The router only makes outgoing HTTPS requests, so this
@@ -29,7 +29,7 @@
 
 /system scheduler add name=yourwifi-voucher-sync interval=6h start-time=startup \
     on-event="/system script run yourwifi-voucher-sync" policy=read,write,test \
-    comment="YourWiFi: collect new voucher codes"
+    comment="JohVin: collect new voucher codes"
 
 # Every 15 minutes the router reports each code's used time and data, so customers can see what's
 # left on their account page (sent in parts of 40 codes), then removes expired codes.
@@ -67,6 +67,6 @@
 
 /system scheduler add name=yourwifi-usage-report interval=15m start-time=startup \
     on-event="/system script run yourwifi-usage-report" policy=read,write,test \
-    comment="YourWiFi: report voucher usage"
+    comment="JohVin: report voucher usage"
 
 :put "Done. Run them now with: /system script run yourwifi-voucher-sync  and  /system script run yourwifi-usage-report"

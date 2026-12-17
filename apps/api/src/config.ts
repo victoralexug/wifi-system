@@ -37,7 +37,7 @@ const envSchema = z.object({
   MAIL_DRIVER: z.enum(['mock', 'smtp']).default('mock'),
   // e.g. smtps://user:password@smtp.example.com:465
   SMTP_URL: z.string().optional(),
-  MAIL_FROM: z.string().default('YourWiFi <no-reply@yourwifi.ng>'),
+  MAIL_FROM: z.string().default('JohVin <no-reply@yourwifi.ng>'),
 
   // How often pending payments are re-checked with Paystack, in case a webhook never arrived.
   RECONCILE_INTERVAL_SECONDS: z.coerce.number().int().positive().default(120),
